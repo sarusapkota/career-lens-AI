@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="csrf-token" content="{{ csrf_token }}" />
+    <title>Career Lens AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  </head>
+  <body>
+    <div class="dashboard">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark">C</div>
+          <h1>Career Lens AI</h1>
+        </div>
+
+        <div class="header-actions">
+          <span class="pill">Resume Intelligence</span>
+          <span class="user-email">{{ user_email }}</span>
+          <form action="{{ url_for('logout') }}" method="post">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token }}" />
+            <button class="button button-secondary" type="submit">Log out</button>
+          </form>
+        </div>
+      </header>
+
+      <div class="layout">
+        <aside class="panel upload-panel">
+          <div id="uploadBox" class="upload-box" tabindex="0" aria-label="Upload resume PDF">
+            <input
+              id="fileInput"
+              class="hidden-input"
+              type="file"
+              accept=".pdf,.png,.jpg,.jpeg,.tiff,.tif,.bmp,application/pdf,image/png,image/jpeg,image/tiff"
+            />
+            <div class="upload-content">
+              <div class="upload-icon">⬆</div>
+              <h3>Drop your resume here</h3>
+              <p>Upload a PDF or scanned image to evaluate ATS readability, skill alignment, and job-fit potential.</p>
+            </div>
+          </div>
+
+          <div id="fileStatus" class="inline-status" data-tone="neutral">No file selected</div>
+
+          <div class="summary-grid">
+            <div class="widget">
+              <div class="widget-label">
+                <span>ATS Readability</span>
+                <span>score</span>
+              </div>
+
+              <div class="gauge-wrap">
+                <div id="atsGauge" class="gauge">
+                  <span id="atsValue" class="gauge-value">0</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="widget">
+              <div class="widget-label">
+                <span>Predicted Role</span>
+              </div>
+              <div id="predictedRole" class="badge neutral">Awaiting analysis</div>
+            </div>
+          </div>
+        </aside>
+
+        <main>
+          <section class="panel report-panel">
+            <div class="section-header">
+              <h2>Detailed Analysis Report</h2>
+            </div>
+            <p id="reportSummary" class="report-summary">Upload a resume to see a detailed analysis.</p>
+            <div id="scoreBreakdown" class="score-breakdown"></div>
+            <div id="reportOverview" class="report-overview"></div>
+            <div class="report-columns">
+              <div class="report-box">
+                <h3>Strengths</h3>
+                <ul id="reportStrengths"></ul>
+              </div>
+              <div class="report-box">
+                <h3>Recommendations</h3>
+                <ul id="reportRecommendations"></ul>
+              </div>
+            </div>
+            <div id="bestMatchDetails" class="best-match-details"></div>
+          </section>
+
+          <section class="panel skill-panel">
+            <div class="section-header">
+              <h2>Skill Gap Analysis</h2>
+            </div>
+
+            <div class="skill-group">
+              <div class="skill-box">
+                <h3>Matched Skills</h3>
+                <div id="matchedSkills" class="skill-list"></div>
+              </div>
+
+              <div class="skill-box">
+                <h3>Missing for Best Match</h3>
+                <div id="missingSkills" class="skill-list"></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel matches-panel">
+            <div class="section-header">
+              <h2>Target Job Matches</h2>
+            </div>
+            <div id="matchList" class="match-list"></div>
+          </section>
+
+          <section class="panel history-panel">
+            <div class="section-header">
+              <h2>Recent History</h2>
+            </div>
+            <div id="historyList" class="history-list"></div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/api.js') }}" defer></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+  </body>
+</html>

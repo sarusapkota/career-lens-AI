@@ -1,0 +1,8 @@
+flask
+pdfplumber
+rapidocr-onnxruntime
+scikit-learn
+pandas
+numpy
+nltk
+joblib
